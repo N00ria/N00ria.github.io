@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nooria Khan</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #FDFAF6;
+      color: #2D2013;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #FAEEDA 0%, #FAC775 60%, #F5C4B3 100%);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #EF9F27;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 600;
+      color: #412402;
+      margin: 0 auto 1rem;
+      border: 3px solid #BA7517;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 600;
+      color: #412402;
+      margin-bottom: 6px;
+    }
+
+    .hero .tagline {
+      font-size: 14px;
+      color: #633806;
+      margin-bottom: 1.25rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .links {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #BA7517;
+      color: #FAEEDA;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .link-btn:hover { background: #854F0B; }
+
+    /* SECTIONS */
+    .section { margin-bottom: 2rem; }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2D2013;
+      margin-bottom: 1rem;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #FAC775;
+    }
+
+    /* ABOUT */
+    .about-card {
+      background: #fff;
+      border: 1px solid #F0E6D0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #4A3520;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      background: #FAEEDA;
+      color: #854F0B;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #FAC775;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .project-card {
+      background: #fff;
+      border: 1px solid #F0E6D0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      border-top: 3px solid #EF9F27;
+    }
+
+    .project-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2D2013;
+      margin-bottom: 6px;
+    }
+
+    .project-card p {
+      font-size: 13px;
+      color: #5A4030;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .project-card a {
+      font-size: 12px;
+      color: #BA7517;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .project-card a:hover { text-decoration: underline; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      background: #FAEEDA;
+      color: #854F0B;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 20px;
+      border: 1px solid #FAC775;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .skill-group {
+      background: #fff;
+      border: 1px solid #F0E6D0;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .skill-group h4 {
+      font-size: 11px;
+      font-weight: 600;
+      color: #BA7517;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .skill-group ul {
+      list-style: none;
+    }
+
+    .skill-group li {
+      font-size: 13px;
+      color: #5A4030;
+      padding: 2px 0;
+    }
+
+    /* CONTACT */
+    .contact-card {
+      background: #fff;
+      border: 1px solid #F0E6D0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #5A4030;
+      text-decoration: none;
+    }
+
+    .contact-item:hover { color: #BA7517; }
+
+    .contact-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #EF9F27;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #A08060;
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #F0E6D0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="avatar">NK</div>
+      <h1>Nooria Khan</h1>
+      <p class="tagline">Aspiring Data Engineer and University of Michigan CS Graduate passionate about building reliable data infrastructure and growing into one of the best engineers in the field</p>
+      <div class="links">
+        <a class="link-btn" href="https://github.com/N00ria" target="_blank">GitHub</a>
+        <a class="link-btn" href="https://linkedin.com/in/nooria-khan" target="_blank">LinkedIn</a>
+        <a class="link-btn" href="mailto:Nooria.Hakeem.Khan@gmail.com">Email me</a>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section">
+      <div class="section-title">About me</div>
+      <div class="about-card">
+        I am a recent Computer Science and Film, Television and Media graduate from the University of Michigan with hands on experience building data pipelines, distributed systems and machine learning models. I am passionate about data engineering and committed to continuous learning and growth in the field.
+        <br><br>
+        I enjoy working on problems that have real world impact, from validating humanitarian data pipelines to building multi source analytics systems. I am currently seeking opportunities in data engineering and analytics engineering where I can contribute, learn and grow.
+        <div class="highlights">
+          <span class="pill">University of Michigan</span>
+          <span class="pill">CS and Film double major</span>
+          <span class="pill">5 languages</span>
+          <span class="pill">Open source contributor</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="section">
+      <div class="section-title">Featured projects</div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <h3>Distributed MapReduce Framework</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Sockets</span>
+            <span class="tag">Multiprocessing</span>
+          </div>
+          <p>Built a Manager and Worker distributed system for parallel MapReduce job execution with fault tolerance, heartbeat monitoring and automatic task reassignment.</p>
+          <a href="https://github.com/N00ria/distributed-mapreduce-framework" target="_blank">View on GitHub</a>
+        </div>
+
+        <div class="project-card">
+          <h3>Search Engine with TF-IDF and BERT</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">DistilBERT</span>
+            <span class="tag">TF-IDF</span>
+          </div>
+          <p>Built a full search engine with a segmented inverted index, TF-IDF ranking and dense DistilBERT embeddings with precision and recall evaluation.</p>
+          <a href="https://github.com/N00ria/search-engine-tfidf-bert" target="_blank">View on GitHub</a>
+        </div>
+
+        <div class="project-card">
+          <h3>Human Activity Recognition</h3>
+          <div class="tags">
+            <span class="tag">PyTorch</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Python</span>
+          </div>
+          <p>Real time activity classification from iPhone sensor data using PyTorch achieving 94% accuracy across 6 activity classes. Deployed via FastAPI.</p>
+        </div>
+
+        <div class="project-card">
+          <h3>MapSwipe Open Source</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">pandas</span>
+            <span class="tag">Open Source</span>
+          </div>
+          <p>Accepted contributor to MapSwipe, a humanitarian platform used by NGOs worldwide. Built integration tests validating end to end CSV data pipeline correctness.</p>
+          <a href="https://github.com/N00ria/python-mapswipe-workers" target="_blank">View on GitHub</a>
+        </div>
+
+        <div class="project-card">
+          <h3>Homeless Policy Data Pipeline</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">pandas</span>
+            <span class="tag">scikit-learn</span>
+          </div>
+          <p>Multi-source data pipeline ingesting federal and HUD homelessness data across 40 plus states from 2010 to 2024 for policy recommendations.</p>
+          <a href="https://github.com/N00ria/homeless-policy-data-pipeline" target="_blank">View on GitHub</a>
+        </div>
+
+        <div class="project-card">
+          <h3>3rd 'n Place</h3>
+          <div class="tags">
+            <span class="tag">React Native</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">TypeScript</span>
+          </div>
+          <p>Full stack community mobile app helping people find accessible third places. Built forum, discovery, map and authentication features end to end.</p>
+          <a href="https://github.com/N00ria/3rd-n-place" target="_blank">View on GitHub</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section">
+      <div class="section-title">Skills</div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <ul>
+            <li>Python</li>
+            <li>SQL</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>C / C++</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Data engineering</h4>
+          <ul>
+            <li>dbt</li>
+            <li>pandas</li>
+            <li>ETL pipelines</li>
+            <li>Data validation</li>
+            <li>DuckDB</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>ML and AI</h4>
+          <ul>
+            <li>PyTorch</li>
+            <li>FastAPI</li>
+            <li>Claude / ChatGPT</li>
+            <li>Prompt engineering</li>
+            <li>DistilBERT</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Design and tools</h4>
+          <ul>
+            <li>Figma</li>
+            <li>AWS EC2</li>
+            <li>Firebase</li>
+            <li>Git / GitHub</li>
+            <li>CI/CD pipelines</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section">
+      <div class="section-title">Contact</div>
+      <div class="contact-card">
+        <a class="contact-item" href="mailto:Nooria.Hakeem.Khan@gmail.com">
+          <span class="contact-dot"></span>
+          Nooria.Hakeem.Khan@gmail.com
+        </a>
+        <a class="contact-item" href="https://linkedin.com/in/nooria-khan" target="_blank">
+          <span class="contact-dot"></span>
+          linkedin.com/in/nooria-khan
+        </a>
+        <a class="contact-item" href="https://github.com/N00ria" target="_blank">
+          <span class="contact-dot"></span>
+          github.com/N00ria
+        </a>
+        <span class="contact-item">
+          <span class="contact-dot"></span>
+          Canton, MI
+        </span>
+      </div>
+    </div>
+
+    <div class="footer">
+      Nooria Khan &copy; 2026
+    </div>
+
+  </div>
+</body>
+</html>
